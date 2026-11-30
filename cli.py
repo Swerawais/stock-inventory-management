@@ -1,0 +1,1 @@
+"""Text-based interface for the inventory management system."""
