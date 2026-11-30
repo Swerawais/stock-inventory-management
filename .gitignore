@@ -1,0 +1,19 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor settings
+.vscode/
+
+# Temporary and system files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
