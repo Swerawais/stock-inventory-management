@@ -56,4 +56,46 @@ test_zero_quantity()
 test_view_products()
 test_empty_inventory()
 
+def test_search_by_name():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+
+    inventory.add_product(product)
+
+    assert inventory.search_products("pipe") == [product]
+
+
+def test_search_by_id():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+
+    inventory.add_product(product)
+
+    assert inventory.search_products("P001") == [product]
+
+
+def test_search_case_insensitive():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+
+    inventory.add_product(product)
+
+    assert inventory.search_products("PIPE") == [product]
+
+
+def test_search_no_results():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+
+    inventory.add_product(product)
+
+    assert inventory.search_products("radiator") == []
+
+
+test_search_by_name()
+test_search_by_id()
+test_search_case_insensitive()
+test_search_no_results()
+
 print("All tests passed")
+

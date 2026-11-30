@@ -8,7 +8,8 @@ while True:
     print("\nStock and Inventory Management System")
     print("1. Add product")
     print("2. View all products")
-    print("3. Exit")
+    print("3. Search products")
+    print("4. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -45,6 +46,24 @@ while True:
                 print("Stock quantity:", product.quantity)
 
     elif choice == "3":
+        search_term = input("Enter product ID or name: ").strip()
+
+        if search_term == "":
+            print("Please enter a search term.")
+        else:
+            results = inventory.search_products(search_term)
+
+            if len(results) == 0:
+                print("No matching products found.")
+            else:
+                for product in results:
+                    print("\nProduct ID:", product.product_id)
+                    print("Name:", product.name)
+                    print("Category:", product.category)
+                    print("Unit price:", product.price)
+                    print("Stock quantity:", product.quantity)
+
+    elif choice == "4":
         print("Goodbye")
         break
 

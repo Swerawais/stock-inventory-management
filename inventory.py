@@ -40,3 +40,11 @@ class Inventory:
             products.append(product)
 
         return products
+    def search_products(self, search_term):
+        results = []
+
+        for product_id, product in self.products.items():
+            if search_term.lower() in product_id.lower() or search_term.lower() in product.name.lower():
+                results.append(product)
+
+        return results
