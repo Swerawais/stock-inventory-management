@@ -59,6 +59,56 @@ def search_products():
             status_label["text"] = "Matching products displayed."
 
 
+def update_product():
+    product_id = id_entry.get().strip()
+
+    if product_id not in inventory.products:
+        status_label["text"] = "Product not found."
+    else:
+        name = name_entry.get().strip()
+        category = category_entry.get().strip()
+
+        try:
+            price = float(price_entry.get())
+            quantity = int(quantity_entry.get())
+
+            if inventory.update_product(product_id, name, category, price, quantity):
+                status_label["text"] = "Product updated successfully."
+                view_products()
+            else:
+                status_label["text"] = "Invalid product information."
+
+        except ValueError:
+            status_label["text"] = "Please enter a valid price and quantity."
+
+
+def delete_product():
+    product_id = id_entry.get().strip()
+
+    if product_id not in inventory.products:
+        status_label["text"] = "Product not found."
+        return
+
+    def confirm_delete():
+        inventory.delete_product(product_id)
+        status_label["text"] = "Product deleted successfully."
+        view_products()
+        confirmation.destroy()
+
+    def cancel_delete():
+        status_label["text"] = "Deletion cancelled."
+        confirmation.destroy()
+
+    confirmation = tk.Toplevel(root)
+    confirmation.title("Confirm deletion")
+    confirmation.grab_set()
+
+    tk.Label(confirmation, text="Are you sure you want to delete this product?").pack(pady=10)
+
+    tk.Button(confirmation, text="Yes", command=confirm_delete).pack()
+    tk.Button(confirmation, text="No", command=cancel_delete).pack()
+
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
 root.geometry("700x600")
@@ -86,7 +136,13 @@ tk.Label(root, text="Stock quantity:").pack()
 quantity_entry = tk.Entry(root)
 quantity_entry.pack()
 
-tk.Button(root, text="Add product", command=add_product).pack(pady=5)
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+tk.Button(button_frame, text="Add product", command=add_product).pack(side=tk.LEFT)
+tk.Button(button_frame, text="Update product", command=update_product).pack(side=tk.LEFT)
+tk.Button(button_frame, text="Delete product", command=delete_product).pack(side=tk.LEFT)
+
 tk.Button(root, text="View all products", command=view_products).pack()
 
 tk.Label(root, text="Search by product ID or name:").pack(pady=5)
