@@ -14,7 +14,7 @@ def display_products(products):
                             product.product_id + " | " +
                             product.name + " | " +
                             product.category + " | £" +
-                            str(product.price) + " | " +
+                            format(product.price, ".2f") + " | " +
                             str(product.quantity))
 
 
@@ -148,7 +148,7 @@ def low_stock():
 
 def calculate_value():
     total = inventory.calculate_inventory_value()
-    status_label["text"] = "Total inventory value: £" + str(total)
+    status_label["text"] = "Total inventory value: £" + format(total, ".2f")
 
 
 def save_inventory():
@@ -166,76 +166,126 @@ def load_inventory():
         status_label["text"] = "Unable to load inventory."
 
 
+# Window colours
+background = "#e8eef5"
+button_colour = "#c5d8eb"
+text_colour = "#23476a"
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
-root.geometry("700x650")
+root.geometry("800x700")
+root.configure(bg=background)
 
-heading = tk.Label(root, text="Stock and Inventory Management System")
-heading.pack(pady=10)
+heading = tk.Label(
+    root,
+    text="Stock and Inventory Management System",
+    font=("Arial", 18, "bold"),
+    bg=background,
+    fg=text_colour
+)
+heading.pack(pady=15)
 
-tk.Label(root, text="Product ID:").pack()
-id_entry = tk.Entry(root)
+tk.Label(root, text="Product ID:", bg=background).pack()
+id_entry = tk.Entry(root, width=30)
 id_entry.pack()
 
-tk.Label(root, text="Product name:").pack()
-name_entry = tk.Entry(root)
+tk.Label(root, text="Product name:", bg=background).pack()
+name_entry = tk.Entry(root, width=30)
 name_entry.pack()
 
-tk.Label(root, text="Category:").pack()
-category_entry = tk.Entry(root)
+tk.Label(root, text="Category:", bg=background).pack()
+category_entry = tk.Entry(root, width=30)
 category_entry.pack()
 
-tk.Label(root, text="Unit price (£):").pack()
-price_entry = tk.Entry(root)
+tk.Label(root, text="Unit price (£):", bg=background).pack()
+price_entry = tk.Entry(root, width=30)
 price_entry.pack()
 
-tk.Label(root, text="Stock quantity:").pack()
-quantity_entry = tk.Entry(root)
+tk.Label(root, text="Stock quantity:", bg=background).pack()
+quantity_entry = tk.Entry(root, width=30)
 quantity_entry.pack()
 
-button_frame = tk.Frame(root)
+button_frame = tk.Frame(root, bg=background)
 button_frame.pack(pady=5)
 
-tk.Button(button_frame, text="Add product", command=add_product).pack(side=tk.LEFT)
-tk.Button(button_frame, text="Update product", command=update_product).pack(side=tk.LEFT)
-tk.Button(button_frame, text="Delete product", command=delete_product).pack(side=tk.LEFT)
+tk.Button(button_frame, text="Add product", bg=button_colour,
+          command=add_product).pack(side=tk.LEFT, padx=4)
 
-tk.Button(root, text="View all products", command=view_products).pack()
+tk.Button(button_frame, text="Update product", bg=button_colour,
+          command=update_product).pack(side=tk.LEFT, padx=4)
 
-search_frame = tk.Frame(root)
+tk.Button(button_frame, text="Delete product", bg=button_colour,
+          command=delete_product).pack(side=tk.LEFT, padx=4)
+
+tk.Button(root, text="View all products", bg=button_colour,
+          command=view_products).pack()
+
+search_frame = tk.Frame(root, bg=background)
 search_frame.pack(pady=5)
 
-tk.Label(search_frame, text="Search by ID or name:").pack(side=tk.LEFT)
-search_entry = tk.Entry(search_frame)
-search_entry.pack(side=tk.LEFT)
-tk.Button(search_frame, text="Search", command=search_products).pack(side=tk.LEFT)
+tk.Label(search_frame, text="Search by ID or name:",
+         bg=background).pack(side=tk.LEFT)
 
-sort_frame = tk.Frame(root)
+search_entry = tk.Entry(search_frame)
+search_entry.pack(side=tk.LEFT, padx=5)
+
+tk.Button(search_frame, text="Search", bg=button_colour,
+          command=search_products).pack(side=tk.LEFT)
+
+sort_frame = tk.Frame(root, bg=background)
 sort_frame.pack(pady=5)
 
-tk.Button(sort_frame, text="Sort by name", command=sort_by_name).pack(side=tk.LEFT)
-tk.Button(sort_frame, text="Sort by price", command=sort_by_price).pack(side=tk.LEFT)
-tk.Button(sort_frame, text="Sort by quantity", command=sort_by_quantity).pack(side=tk.LEFT)
+tk.Button(sort_frame, text="Sort by name", bg=button_colour,
+          command=sort_by_name).pack(side=tk.LEFT, padx=4)
 
-stock_frame = tk.Frame(root)
+tk.Button(sort_frame, text="Sort by price", bg=button_colour,
+          command=sort_by_price).pack(side=tk.LEFT, padx=4)
+
+tk.Button(sort_frame, text="Sort by quantity", bg=button_colour,
+          command=sort_by_quantity).pack(side=tk.LEFT, padx=4)
+
+stock_frame = tk.Frame(root, bg=background)
 stock_frame.pack(pady=5)
 
-tk.Label(stock_frame, text="Low-stock threshold:").pack(side=tk.LEFT)
+tk.Label(stock_frame, text="Low-stock threshold:",
+         bg=background).pack(side=tk.LEFT)
+
 threshold_entry = tk.Entry(stock_frame, width=10)
-threshold_entry.pack(side=tk.LEFT)
-tk.Button(stock_frame, text="Low stock", command=low_stock).pack(side=tk.LEFT)
+threshold_entry.pack(side=tk.LEFT, padx=5)
+
+tk.Button(stock_frame, text="Low stock", bg=button_colour,
+          command=low_stock).pack(side=tk.LEFT)
+
+tk.Label(
+    root,
+    text="Inventory products",
+    bg=background,
+    fg=text_colour,
+    font=("Arial", 10, "bold")
+).pack(pady=5)
 
 product_list = tk.Listbox(root, width=85, height=8)
-product_list.pack(pady=10)
+product_list.pack(pady=5)
 
-file_frame = tk.Frame(root)
+file_frame = tk.Frame(root, bg=background)
 file_frame.pack(pady=5)
 
-tk.Button(file_frame, text="Calculate inventory value", command=calculate_value).pack(side=tk.LEFT)
-tk.Button(file_frame, text="Save inventory", command=save_inventory).pack(side=tk.LEFT)
-tk.Button(file_frame, text="Load inventory", command=load_inventory).pack(side=tk.LEFT)
+tk.Button(file_frame, text="Calculate inventory value",
+          bg=button_colour, command=calculate_value).pack(side=tk.LEFT, padx=4)
 
-status_label = tk.Label(root, text="Ready")
-status_label.pack()
+tk.Button(file_frame, text="Save inventory", bg=button_colour,
+          command=save_inventory).pack(side=tk.LEFT, padx=4)
+
+tk.Button(file_frame, text="Load inventory", bg=button_colour,
+          command=load_inventory).pack(side=tk.LEFT, padx=4)
+
+status_label = tk.Label(
+    root,
+    text="Ready",
+    bg=background,
+    fg=text_colour,
+    font=("Arial", 10, "bold")
+)
+status_label.pack(pady=8)
 
 root.mainloop()
