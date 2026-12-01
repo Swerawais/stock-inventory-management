@@ -151,6 +151,21 @@ def calculate_value():
     status_label["text"] = "Total inventory value: £" + str(total)
 
 
+def save_inventory():
+    if inventory.save_products("inventory.csv"):
+        status_label["text"] = "Inventory saved successfully."
+    else:
+        status_label["text"] = "Unable to save inventory."
+
+
+def load_inventory():
+    if inventory.load_products("inventory.csv"):
+        view_products()
+        status_label["text"] = "Inventory loaded successfully."
+    else:
+        status_label["text"] = "Unable to load inventory."
+
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
 root.geometry("700x650")
@@ -213,7 +228,12 @@ tk.Button(stock_frame, text="Low stock", command=low_stock).pack(side=tk.LEFT)
 product_list = tk.Listbox(root, width=85, height=8)
 product_list.pack(pady=10)
 
-tk.Button(root, text="Calculate inventory value", command=calculate_value).pack(pady=5)
+file_frame = tk.Frame(root)
+file_frame.pack(pady=5)
+
+tk.Button(file_frame, text="Calculate inventory value", command=calculate_value).pack(side=tk.LEFT)
+tk.Button(file_frame, text="Save inventory", command=save_inventory).pack(side=tk.LEFT)
+tk.Button(file_frame, text="Load inventory", command=load_inventory).pack(side=tk.LEFT)
 
 status_label = tk.Label(root, text="Ready")
 status_label.pack()
