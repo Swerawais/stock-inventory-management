@@ -6,10 +6,8 @@ from inventory import Product, Inventory
 inventory = Inventory()
 
 
-def view_products():
+def display_products(products):
     product_list.delete(0, tk.END)
-
-    products = inventory.view_products()
 
     for product in products:
         product_list.insert(tk.END,
@@ -18,6 +16,11 @@ def view_products():
                             product.category + " | £" +
                             str(product.price) + " | " +
                             str(product.quantity))
+
+
+def view_products():
+    products = inventory.view_products()
+    display_products(products)
 
 
 def add_product():
@@ -41,9 +44,24 @@ def add_product():
         status_label["text"] = "Please enter a valid price and quantity."
 
 
+def search_products():
+    search_term = search_entry.get().strip()
+
+    if search_term == "":
+        status_label["text"] = "Please enter a search term."
+    else:
+        results = inventory.search_products(search_term)
+        display_products(results)
+
+        if len(results) == 0:
+            status_label["text"] = "No matching products found."
+        else:
+            status_label["text"] = "Matching products displayed."
+
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
-root.geometry("700x500")
+root.geometry("700x600")
 
 heading = tk.Label(root, text="Stock and Inventory Management System")
 heading.pack(pady=10)
@@ -70,6 +88,12 @@ quantity_entry.pack()
 
 tk.Button(root, text="Add product", command=add_product).pack(pady=5)
 tk.Button(root, text="View all products", command=view_products).pack()
+
+tk.Label(root, text="Search by product ID or name:").pack(pady=5)
+search_entry = tk.Entry(root)
+search_entry.pack()
+
+tk.Button(root, text="Search", command=search_products).pack(pady=5)
 
 product_list = tk.Listbox(root, width=85, height=8)
 product_list.pack(pady=10)
