@@ -1,3 +1,4 @@
+
 """Core logic for the stock and inventory management system."""
 
 import csv
@@ -14,6 +15,7 @@ class Product:
 
 class Inventory:
     def __init__(self):
+# Store products by their unique ID.
         self.products = {}
 
     def add_product(self, product):
@@ -26,7 +28,8 @@ class Inventory:
         if product.category.strip() == "":
             return False
 
-        if product.price < 0 or product.quantity < 0:
+# Reject negative and non-finite prices.
+        if not (0 <= product.price < float("inf")) or product.quantity < 0:
             return False
 
         if product.product_id in self.products:
@@ -59,7 +62,7 @@ class Inventory:
         if name.strip() == "" or category.strip() == "":
             return False
 
-        if price < 0 or quantity < 0:
+        if not (0 <= price < float("inf")) or quantity < 0:
             return False
 
         product = self.products[product_id]
@@ -80,8 +83,10 @@ class Inventory:
         return True
 
     def sort_products(self, sort_by):
+ # Sort a separate list to preserve the original inventory order.
         products = self.view_products()
 
+# Bubble Sort compares and swaps adjacent products.
         for i in range(0, len(products) - 1):
             for j in range(0, len(products) - i - 1):
 
@@ -163,6 +168,7 @@ class Inventory:
                     if not loaded_inventory.add_product(product):
                         return False
 
+# Replace the inventory only after all records are validated.
             self.products = loaded_inventory.products
             return True
 
