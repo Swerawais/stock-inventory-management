@@ -111,3 +111,12 @@ class Inventory:
                 results.append(product)
 
         return results
+        
+    def calculate_inventory_value(self):
+         total = 0
+
+         for product_id, product in self.products.items():
+            total = total + (product.price * product.quantity)
+
+         return round(total, 2)
+

@@ -13,7 +13,8 @@ while True:
     print("5. Delete product")
     print("6. Sort products")
     print("7. View low-stock products")
-    print("8. Exit")
+    print("8. Calculate total inventory value")
+    print("9. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -157,6 +158,10 @@ while True:
             print("Please enter a valid whole number.")
 
     elif choice == "8":
+        total = inventory.calculate_inventory_value()
+        print("\nTotal inventory value: £", total, sep="")
+
+    elif choice == "9":
         print("Goodbye")
         break
 

@@ -279,5 +279,60 @@ test_out_of_stock()
 test_no_low_stock_products()
 test_low_stock_empty_inventory()
 
-print("All 28 tests passed")
+def test_inventory_value_multiple_products():
+    inventory = Inventory()
+    product1 = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    product2 = Product("P002", "Radiator", "Heating", 89.99, 10)
+    product3 = Product("P003", "Boiler", "Heating", 599.99, 2)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.add_product(product3)
+
+    assert inventory.calculate_inventory_value() == 2749.38
+
+
+def test_inventory_value_empty():
+    inventory = Inventory()
+
+    assert inventory.calculate_inventory_value() == 0
+
+
+def test_inventory_value_zero_stock():
+    inventory = Inventory()
+    product = Product("P001", "Boiler", "Heating", 599.99, 0)
+    inventory.add_product(product)
+
+    assert inventory.calculate_inventory_value() == 0
+
+
+def test_inventory_value_after_update():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    inventory.update_product("P001", "Copper Pipe", "Pipes", 14.99, 10)
+
+    assert inventory.calculate_inventory_value() == 149.90
+
+
+def test_inventory_value_after_deletion():
+    inventory = Inventory()
+    product1 = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    product2 = Product("P002", "Radiator", "Heating", 89.99, 10)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.delete_product("P001")
+
+    assert inventory.calculate_inventory_value() == 899.90
+
+
+test_inventory_value_multiple_products()
+test_inventory_value_empty()
+test_inventory_value_zero_stock()
+test_inventory_value_after_update()
+test_inventory_value_after_deletion()
+
+print("All 33 tests passed")
 
