@@ -111,6 +111,35 @@ def test_update_invalid_quantity():
     assert product.quantity == 50
 
 
+def test_delete_product():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.delete_product("P001") == True
+    assert "P001" not in inventory.products
+    assert inventory.view_products() == []
+
+
+def test_delete_nonexistent_product():
+    inventory = Inventory()
+
+    assert inventory.delete_product("P999") == False
+
+
+def test_delete_preserves_other_products():
+    inventory = Inventory()
+    product1 = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    product2 = Product("P002", "Radiator", "Heating", 89.99, 20)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+
+    assert inventory.delete_product("P001") == True
+    assert inventory.view_products() == [product2]
+    assert len(inventory.products) == 1
+
+
 test_add_product()
 test_duplicate_product()
 test_invalid_price()
@@ -125,5 +154,8 @@ test_update_product()
 test_update_nonexistent_product()
 test_update_invalid_price()
 test_update_invalid_quantity()
+test_delete_product()
+test_delete_nonexistent_product()
+test_delete_preserves_other_products()
 
-print("All 14 tests passed")
+print("All 17 tests passed")

@@ -10,7 +10,8 @@ while True:
     print("2. View all products")
     print("3. Search products")
     print("4. Update product")
-    print("5. Exit")
+    print("5. Delete product")
+    print("6. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -86,6 +87,20 @@ while True:
                 print("Please enter a valid price and quantity.")
 
     elif choice == "5":
+        product_id = input("Enter product ID to delete: ").strip()
+
+        if product_id not in inventory.products:
+            print("Product not found.")
+        else:
+            confirmation = input("Are you sure you want to delete this product? (y/n): ").strip().lower()
+
+            if confirmation == "y":
+                if inventory.delete_product(product_id):
+                    print("Product deleted successfully.")
+            else:
+                print("Deletion cancelled.")
+
+    elif choice == "6":
         print("Goodbye")
         break
 

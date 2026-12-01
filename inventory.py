@@ -68,3 +68,11 @@ class Inventory:
         product.quantity = quantity
 
         return True
+
+    def delete_product(self, product_id):
+        if product_id not in self.products:
+            return False
+
+        del self.products[product_id]
+
+        return True
