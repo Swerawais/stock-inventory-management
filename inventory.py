@@ -76,3 +76,29 @@ class Inventory:
         del self.products[product_id]
 
         return True
+
+    def sort_products(self, sort_by):
+        products = self.view_products()
+
+        for i in range(0, len(products) - 1):
+            for j in range(0, len(products) - i - 1):
+
+                if sort_by == "name":
+                    first = products[j].name.lower()
+                    second = products[j + 1].name.lower()
+
+                elif sort_by == "price":
+                    first = products[j].price
+                    second = products[j + 1].price
+
+                elif sort_by == "quantity":
+                    first = products[j].quantity
+                    second = products[j + 1].quantity
+
+                else:
+                    return products
+
+                if first > second:
+                    products[j], products[j + 1] = products[j + 1], products[j]
+
+        return products

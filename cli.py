@@ -11,7 +11,8 @@ while True:
     print("3. Search products")
     print("4. Update product")
     print("5. Delete product")
-    print("6. Exit")
+    print("6. Sort products")
+    print("7. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -101,6 +102,36 @@ while True:
                 print("Deletion cancelled.")
 
     elif choice == "6":
+        print("\nSort products by:")
+        print("1. Name")
+        print("2. Price")
+        print("3. Quantity")
+
+        sort_choice = input("Enter your choice: ")
+
+        if sort_choice == "1":
+            products = inventory.sort_products("name")
+        elif sort_choice == "2":
+            products = inventory.sort_products("price")
+        elif sort_choice == "3":
+            products = inventory.sort_products("quantity")
+        else:
+            print("Invalid sorting choice.")
+            continue
+
+        if len(products) == 0:
+            print("No products in the inventory.")
+        else:
+            print("\nSorted products:")
+
+            for product in products:
+                print("\nProduct ID:", product.product_id)
+                print("Name:", product.name)
+                print("Category:", product.category)
+                print("Unit price:", product.price)
+                print("Stock quantity:", product.quantity)
+
+    elif choice == "7":
         print("Goodbye")
         break
 

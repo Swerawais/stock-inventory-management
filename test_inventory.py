@@ -140,6 +140,71 @@ def test_delete_preserves_other_products():
     assert len(inventory.products) == 1
 
 
+def test_sort_by_name():
+    inventory = Inventory()
+    product1 = Product("P001", "Radiator", "Heating", 89.99, 20)
+    product2 = Product("P002", "Copper Pipe", "Pipes", 12.99, 50)
+    product3 = Product("P003", "Boiler", "Heating", 599.99, 5)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.add_product(product3)
+
+    assert inventory.sort_products("name") == [product3, product2, product1]
+
+
+def test_sort_by_price():
+    inventory = Inventory()
+    product1 = Product("P001", "Radiator", "Heating", 89.99, 20)
+    product2 = Product("P002", "Copper Pipe", "Pipes", 12.99, 50)
+    product3 = Product("P003", "Boiler", "Heating", 599.99, 5)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.add_product(product3)
+
+    assert inventory.sort_products("price") == [product2, product1, product3]
+
+
+def test_sort_by_quantity():
+    inventory = Inventory()
+    product1 = Product("P001", "Radiator", "Heating", 89.99, 20)
+    product2 = Product("P002", "Copper Pipe", "Pipes", 12.99, 50)
+    product3 = Product("P003", "Boiler", "Heating", 599.99, 5)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.add_product(product3)
+
+    assert inventory.sort_products("quantity") == [product3, product1, product2]
+
+
+def test_sort_empty_inventory():
+    inventory = Inventory()
+
+    assert inventory.sort_products("name") == []
+
+
+def test_sort_single_product():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.sort_products("price") == [product]
+
+
+def test_sort_preserves_original_order():
+    inventory = Inventory()
+    product1 = Product("P001", "Radiator", "Heating", 89.99, 20)
+    product2 = Product("P002", "Copper Pipe", "Pipes", 12.99, 50)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+
+    assert inventory.sort_products("price") == [product2, product1]
+    assert inventory.view_products() == [product1, product2]
+
+
 test_add_product()
 test_duplicate_product()
 test_invalid_price()
@@ -157,5 +222,11 @@ test_update_invalid_quantity()
 test_delete_product()
 test_delete_nonexistent_product()
 test_delete_preserves_other_products()
+test_sort_by_name()
+test_sort_by_price()
+test_sort_by_quantity()
+test_sort_empty_inventory()
+test_sort_single_product()
+test_sort_preserves_original_order()
 
-print("All 17 tests passed")
+print("All 23 tests passed")
