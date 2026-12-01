@@ -1,3 +1,4 @@
+
 """Graphical interface for the inventory management system."""
 
 import tkinter as tk
@@ -7,6 +8,7 @@ inventory = Inventory()
 
 
 def display_products(products):
+# Clear previous results before displaying products.
     product_list.delete(0, tk.END)
 
     for product in products:
@@ -99,6 +101,7 @@ def delete_product():
         status_label["text"] = "Deletion cancelled."
         confirmation.destroy()
 
+ # Prevent interaction with the main window during confirmation.
     confirmation = tk.Toplevel(root)
     confirmation.title("Confirm deletion")
     confirmation.grab_set()
@@ -159,11 +162,28 @@ def save_inventory():
 
 
 def load_inventory():
-    if inventory.load_products("inventory.csv"):
-        view_products()
-        status_label["text"] = "Inventory loaded successfully."
-    else:
-        status_label["text"] = "Unable to load inventory."
+    def confirm_load():
+        if inventory.load_products("inventory.csv"):
+            view_products()
+            status_label["text"] = "Inventory loaded successfully."
+        else:
+            status_label["text"] = "Unable to load inventory. File missing or invalid."
+
+        confirmation.destroy()
+
+    def cancel_load():
+        status_label["text"] = "Loading cancelled."
+        confirmation.destroy()
+
+# Confirm before replacing the current inventory.
+    confirmation = tk.Toplevel(root)
+    confirmation.title("Confirm loading")
+    confirmation.grab_set()
+
+    tk.Label(confirmation, text="Loading will replace the current inventory. Continue?").pack(pady=10)
+
+    tk.Button(confirmation, text="Yes", command=confirm_load).pack()
+    tk.Button(confirmation, text="No", command=cancel_load).pack()
 
 
 # Window colours
@@ -185,6 +205,7 @@ heading = tk.Label(
 )
 heading.pack(pady=15)
 
+# Product input fields
 tk.Label(root, text="Product ID:", bg=background).pack()
 id_entry = tk.Entry(root, width=30)
 id_entry.pack()
@@ -205,6 +226,7 @@ tk.Label(root, text="Stock quantity:", bg=background).pack()
 quantity_entry = tk.Entry(root, width=30)
 quantity_entry.pack()
 
+# Group related controls using frames.
 button_frame = tk.Frame(root, bg=background)
 button_frame.pack(pady=5)
 

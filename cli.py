@@ -1,3 +1,4 @@
+
 """Text-based interface for the inventory management system."""
 
 from inventory import Product, Inventory
@@ -5,6 +6,7 @@ from inventory import Product, Inventory
 inventory = Inventory()
 filename = "inventory.csv"
 
+# Keep the menu running until the user chooses to exit.
 while True:
     print("\nStock and Inventory Management System")
     print("1. Add product")
@@ -26,6 +28,7 @@ while True:
         name = input("Enter product name: ").strip()
         category = input("Enter category: ").strip()
 
+ # Handle invalid numerical input without closing the application.
         try:
             price = float(input("Enter unit price: "))
             quantity = int(input("Enter stock quantity: "))
@@ -50,7 +53,7 @@ while True:
                 print("\nProduct ID:", product.product_id)
                 print("Name:", product.name)
                 print("Category:", product.category)
-                print("Unit price:", product.price)
+                print("Unit price: £" + format(product.price, ".2f"))
                 print("Stock quantity:", product.quantity)
 
     elif choice == "3":
@@ -68,7 +71,7 @@ while True:
                     print("\nProduct ID:", product.product_id)
                     print("Name:", product.name)
                     print("Category:", product.category)
-                    print("Unit price:", product.price)
+                    print("Unit price: £" + format(product.price, ".2f"))
                     print("Stock quantity:", product.quantity)
 
     elif choice == "4":
@@ -98,6 +101,7 @@ while True:
         if product_id not in inventory.products:
             print("Product not found.")
         else:
+ # Request confirmation to prevent accidental deletion.
             confirmation = input("Are you sure you want to delete this product? (y/n): ").strip().lower()
 
             if confirmation == "y":
@@ -133,7 +137,7 @@ while True:
                 print("\nProduct ID:", product.product_id)
                 print("Name:", product.name)
                 print("Category:", product.category)
-                print("Unit price:", product.price)
+                print("Unit price: £" + format(product.price, ".2f"))
                 print("Stock quantity:", product.quantity)
 
     elif choice == "7":
@@ -154,7 +158,7 @@ while True:
                         print("\nProduct ID:", product.product_id)
                         print("Name:", product.name)
                         print("Category:", product.category)
-                        print("Unit price:", product.price)
+                        print("Unit price: £" + format(product.price, ".2f"))
                         print("Stock quantity:", product.quantity)
 
         except ValueError:
@@ -162,7 +166,7 @@ while True:
 
     elif choice == "8":
         total = inventory.calculate_inventory_value()
-        print("\nTotal inventory value: £", total, sep="")
+        print("\nTotal inventory value: £" + format(total, ".2f"))
 
     elif choice == "9":
         if inventory.save_products(filename):
@@ -171,6 +175,7 @@ while True:
             print("Unable to save inventory.")
 
     elif choice == "10":
+ # Warn the user before replacing the current inventory.
         confirmation = input("Loading will replace the current inventory. Continue? (y/n): ").strip().lower()
 
         if confirmation == "y":
