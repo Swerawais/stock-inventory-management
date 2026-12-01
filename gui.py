@@ -146,9 +146,14 @@ def low_stock():
         status_label["text"] = "Please enter a valid whole number."
 
 
+def calculate_value():
+    total = inventory.calculate_inventory_value()
+    status_label["text"] = "Total inventory value: £" + str(total)
+
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
-root.geometry("700x600")
+root.geometry("700x650")
 
 heading = tk.Label(root, text="Stock and Inventory Management System")
 heading.pack(pady=10)
@@ -207,6 +212,8 @@ tk.Button(stock_frame, text="Low stock", command=low_stock).pack(side=tk.LEFT)
 
 product_list = tk.Listbox(root, width=85, height=8)
 product_list.pack(pady=10)
+
+tk.Button(root, text="Calculate inventory value", command=calculate_value).pack(pady=5)
 
 status_label = tk.Label(root, text="Ready")
 status_label.pack()
