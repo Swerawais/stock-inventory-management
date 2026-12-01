@@ -1,4 +1,4 @@
-"""Tests for the core inventory management logic."""
+"""Automated tests for the inventory management system."""
 
 from inventory import Product, Inventory
 
@@ -6,7 +6,6 @@ from inventory import Product, Inventory
 def test_add_product():
     inventory = Inventory()
     product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
     assert inventory.add_product(product) == True
     assert len(inventory.products) == 1
 
@@ -14,39 +13,102 @@ def test_add_product():
 def test_duplicate_product():
     inventory = Inventory()
     product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
     inventory.add_product(product)
-
     assert inventory.add_product(product) == False
 
 
 def test_invalid_price():
     inventory = Inventory()
-    product = Product("P002", "Basin Tap", "Taps", -10, 5)
-
+    product = Product("P001", "Copper Pipe", "Pipes", -10, 50)
     assert inventory.add_product(product) == False
 
 
 def test_zero_quantity():
     inventory = Inventory()
-    product = Product("P003", "Radiator", "Heating", 80, 0)
-
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 0)
     assert inventory.add_product(product) == True
 
 
 def test_view_products():
     inventory = Inventory()
     product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
     inventory.add_product(product)
-
     assert inventory.view_products() == [product]
 
 
 def test_empty_inventory():
     inventory = Inventory()
-
     assert inventory.view_products() == []
+
+
+def test_search_by_name():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+    assert inventory.search_products("pipe") == [product]
+
+
+def test_search_by_id():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+    assert inventory.search_products("P001") == [product]
+
+
+def test_search_case_insensitive():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+    assert inventory.search_products("PIPE") == [product]
+
+
+def test_search_no_results():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+    assert inventory.search_products("radiator") == []
+
+
+def test_update_product():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.update_product("P001", "Copper Tube", "Fittings", 14.99, 75) == True
+    assert product.name == "Copper Tube"
+    assert product.category == "Fittings"
+    assert product.price == 14.99
+    assert product.quantity == 75
+    assert product.product_id == "P001"
+    assert len(inventory.products) == 1
+
+
+def test_update_nonexistent_product():
+    inventory = Inventory()
+
+    assert inventory.update_product("P999", "Copper Pipe", "Pipes", 14.99, 75) == False
+
+
+def test_update_invalid_price():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.update_product("P001", "Copper Tube", "Fittings", -10, 75) == False
+    assert product.name == "Copper Pipe"
+    assert product.category == "Pipes"
+    assert product.price == 12.99
+    assert product.quantity == 50
+
+
+def test_update_invalid_quantity():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.update_product("P001", "Copper Pipe", "Pipes", 14.99, -5) == False
+    assert product.price == 12.99
+    assert product.quantity == 50
 
 
 test_add_product()
@@ -55,47 +117,13 @@ test_invalid_price()
 test_zero_quantity()
 test_view_products()
 test_empty_inventory()
-
-def test_search_by_name():
-    inventory = Inventory()
-    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
-    inventory.add_product(product)
-
-    assert inventory.search_products("pipe") == [product]
-
-
-def test_search_by_id():
-    inventory = Inventory()
-    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
-    inventory.add_product(product)
-
-    assert inventory.search_products("P001") == [product]
-
-
-def test_search_case_insensitive():
-    inventory = Inventory()
-    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
-    inventory.add_product(product)
-
-    assert inventory.search_products("PIPE") == [product]
-
-
-def test_search_no_results():
-    inventory = Inventory()
-    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
-
-    inventory.add_product(product)
-
-    assert inventory.search_products("radiator") == []
-
-
 test_search_by_name()
 test_search_by_id()
 test_search_case_insensitive()
 test_search_no_results()
+test_update_product()
+test_update_nonexistent_product()
+test_update_invalid_price()
+test_update_invalid_quantity()
 
-print("All tests passed")
-
+print("All 14 tests passed")

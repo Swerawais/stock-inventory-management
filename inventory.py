@@ -40,6 +40,7 @@ class Inventory:
             products.append(product)
 
         return products
+
     def search_products(self, search_term):
         results = []
 
@@ -48,3 +49,22 @@ class Inventory:
                 results.append(product)
 
         return results
+
+    def update_product(self, product_id, name, category, price, quantity):
+        if product_id not in self.products:
+            return False
+
+        if name.strip() == "" or category.strip() == "":
+            return False
+
+        if price < 0 or quantity < 0:
+            return False
+
+        product = self.products[product_id]
+
+        product.name = name
+        product.category = category
+        product.price = price
+        product.quantity = quantity
+
+        return True

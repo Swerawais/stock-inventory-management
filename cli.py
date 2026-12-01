@@ -9,7 +9,8 @@ while True:
     print("1. Add product")
     print("2. View all products")
     print("3. Search products")
-    print("4. Exit")
+    print("4. Update product")
+    print("5. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -64,6 +65,27 @@ while True:
                     print("Stock quantity:", product.quantity)
 
     elif choice == "4":
+        product_id = input("Enter product ID to update: ").strip()
+
+        if product_id not in inventory.products:
+            print("Product not found.")
+        else:
+            name = input("Enter new product name: ").strip()
+            category = input("Enter new category: ").strip()
+
+            try:
+                price = float(input("Enter new unit price: "))
+                quantity = int(input("Enter new stock quantity: "))
+
+                if inventory.update_product(product_id, name, category, price, quantity):
+                    print("Product updated successfully.")
+                else:
+                    print("Invalid product information.")
+
+            except ValueError:
+                print("Please enter a valid price and quantity.")
+
+    elif choice == "5":
         print("Goodbye")
         break
 
