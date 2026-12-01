@@ -3,6 +3,7 @@
 from inventory import Product, Inventory
 
 inventory = Inventory()
+filename = "inventory.csv"
 
 while True:
     print("\nStock and Inventory Management System")
@@ -14,7 +15,9 @@ while True:
     print("6. Sort products")
     print("7. View low-stock products")
     print("8. Calculate total inventory value")
-    print("9. Exit")
+    print("9. Save inventory")
+    print("10. Load inventory")
+    print("11. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -162,6 +165,23 @@ while True:
         print("\nTotal inventory value: £", total, sep="")
 
     elif choice == "9":
+        if inventory.save_products(filename):
+            print("Inventory saved successfully.")
+        else:
+            print("Unable to save inventory.")
+
+    elif choice == "10":
+        confirmation = input("Loading will replace the current inventory. Continue? (y/n): ").strip().lower()
+
+        if confirmation == "y":
+            if inventory.load_products(filename):
+                print("Inventory loaded successfully.")
+            else:
+                print("Unable to load inventory. File missing or invalid.")
+        else:
+            print("Loading cancelled.")
+
+    elif choice == "11":
         print("Goodbye")
         break
 

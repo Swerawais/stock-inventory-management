@@ -334,5 +334,79 @@ test_inventory_value_zero_stock()
 test_inventory_value_after_update()
 test_inventory_value_after_deletion()
 
-print("All 33 tests passed")
+def test_save_products():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.save_products("test_inventory.tmp") == True
+
+
+def test_load_products():
+    inventory = Inventory()
+
+    assert inventory.load_products("test_inventory.tmp") == True
+
+    product = inventory.products["P001"]
+
+    assert product.name == "Copper Pipe"
+    assert product.category == "Pipes"
+    assert product.price == 12.99
+    assert product.quantity == 50
+
+
+def test_save_empty_inventory():
+    inventory = Inventory()
+
+    assert inventory.save_products("test_inventory.tmp") == True
+
+    with open("test_inventory.tmp", "r") as file:
+        assert file.read() == ""
+
+
+def test_load_empty_inventory():
+    inventory = Inventory()
+
+    assert inventory.load_products("test_inventory.tmp") == True
+    assert len(inventory.products) == 0
+
+
+def test_load_missing_file():
+    inventory = Inventory()
+
+    assert inventory.load_products("missing_inventory.tmp") == False
+
+
+def test_load_invalid_data():
+    inventory = Inventory()
+
+    with open("test_inventory.tmp", "w") as file:
+        file.write("P001,Copper Pipe,Pipes,abc,50\n")
+
+    assert inventory.load_products("test_inventory.tmp") == False
+
+
+def test_preserve_inventory_after_failed_load():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    with open("test_inventory.tmp", "w") as file:
+        file.write("P002,Radiator,Heating,abc,10\n")
+
+    assert inventory.load_products("test_inventory.tmp") == False
+    assert len(inventory.products) == 1
+    assert inventory.products["P001"].price == 12.99
+
+
+test_save_products()
+test_load_products()
+test_save_empty_inventory()
+test_load_empty_inventory()
+test_load_missing_file()
+test_load_invalid_data()
+test_preserve_inventory_after_failed_load()
+
+print("All 40 tests passed")
+
 

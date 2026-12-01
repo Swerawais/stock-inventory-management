@@ -1,5 +1,7 @@
 """Core logic for the stock and inventory management system."""
 
+import csv
+
 
 class Product:
     def __init__(self, product_id, name, category, price, quantity):
@@ -111,12 +113,64 @@ class Inventory:
                 results.append(product)
 
         return results
-        
-    def calculate_inventory_value(self):
-         total = 0
 
-         for product_id, product in self.products.items():
+    def calculate_inventory_value(self):
+        total = 0
+
+        for product_id, product in self.products.items():
             total = total + (product.price * product.quantity)
 
-         return round(total, 2)
+        return round(total, 2)
 
+    def save_products(self, filename):
+        try:
+            with open(filename, "w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file)
+
+                for product_id, product in self.products.items():
+                    writer.writerow([
+                        product.product_id,
+                        product.name,
+                        product.category,
+                        product.price,
+                        product.quantity
+                    ])
+
+            return True
+
+        except OSError:
+            return False
+
+    def load_products(self, filename):
+        loaded_inventory = Inventory()
+
+        try:
+            with open(filename, "r", newline="", encoding="utf-8") as file:
+                reader = csv.reader(file)
+
+                for row in reader:
+                    if len(row) != 5:
+                        return False
+
+                    product = Product(
+                        row[0],
+                        row[1],
+                        row[2],
+                        float(row[3]),
+                        int(row[4])
+                    )
+
+                    if not loaded_inventory.add_product(product):
+                        return False
+
+            self.products = loaded_inventory.products
+            return True
+
+        except OSError:
+            return False
+
+        except ValueError:
+            return False
+
+        except csv.Error:
+            return False
