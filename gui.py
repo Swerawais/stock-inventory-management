@@ -109,6 +109,43 @@ def delete_product():
     tk.Button(confirmation, text="No", command=cancel_delete).pack()
 
 
+def sort_by_name():
+    products = inventory.sort_products("name")
+    display_products(products)
+    status_label["text"] = "Products sorted by name."
+
+
+def sort_by_price():
+    products = inventory.sort_products("price")
+    display_products(products)
+    status_label["text"] = "Products sorted by price."
+
+
+def sort_by_quantity():
+    products = inventory.sort_products("quantity")
+    display_products(products)
+    status_label["text"] = "Products sorted by quantity."
+
+
+def low_stock():
+    try:
+        threshold = int(threshold_entry.get())
+
+        if threshold < 0:
+            status_label["text"] = "Threshold cannot be negative."
+        else:
+            results = inventory.low_stock_products(threshold)
+            display_products(results)
+
+            if len(results) == 0:
+                status_label["text"] = "No low-stock products found."
+            else:
+                status_label["text"] = "Low-stock products displayed."
+
+    except ValueError:
+        status_label["text"] = "Please enter a valid whole number."
+
+
 root = tk.Tk()
 root.title("Stock and Inventory Management System")
 root.geometry("700x600")
@@ -145,11 +182,28 @@ tk.Button(button_frame, text="Delete product", command=delete_product).pack(side
 
 tk.Button(root, text="View all products", command=view_products).pack()
 
-tk.Label(root, text="Search by product ID or name:").pack(pady=5)
-search_entry = tk.Entry(root)
-search_entry.pack()
+search_frame = tk.Frame(root)
+search_frame.pack(pady=5)
 
-tk.Button(root, text="Search", command=search_products).pack(pady=5)
+tk.Label(search_frame, text="Search by ID or name:").pack(side=tk.LEFT)
+search_entry = tk.Entry(search_frame)
+search_entry.pack(side=tk.LEFT)
+tk.Button(search_frame, text="Search", command=search_products).pack(side=tk.LEFT)
+
+sort_frame = tk.Frame(root)
+sort_frame.pack(pady=5)
+
+tk.Button(sort_frame, text="Sort by name", command=sort_by_name).pack(side=tk.LEFT)
+tk.Button(sort_frame, text="Sort by price", command=sort_by_price).pack(side=tk.LEFT)
+tk.Button(sort_frame, text="Sort by quantity", command=sort_by_quantity).pack(side=tk.LEFT)
+
+stock_frame = tk.Frame(root)
+stock_frame.pack(pady=5)
+
+tk.Label(stock_frame, text="Low-stock threshold:").pack(side=tk.LEFT)
+threshold_entry = tk.Entry(stock_frame, width=10)
+threshold_entry.pack(side=tk.LEFT)
+tk.Button(stock_frame, text="Low stock", command=low_stock).pack(side=tk.LEFT)
 
 product_list = tk.Listbox(root, width=85, height=8)
 product_list.pack(pady=10)
