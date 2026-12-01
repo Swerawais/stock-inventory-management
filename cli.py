@@ -12,7 +12,8 @@ while True:
     print("4. Update product")
     print("5. Delete product")
     print("6. Sort products")
-    print("7. Exit")
+    print("7. View low-stock products")
+    print("8. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -132,6 +133,30 @@ while True:
                 print("Stock quantity:", product.quantity)
 
     elif choice == "7":
+        try:
+            threshold = int(input("Enter low-stock threshold: "))
+
+            if threshold < 0:
+                print("Threshold cannot be negative.")
+            else:
+                results = inventory.low_stock_products(threshold)
+
+                if len(results) == 0:
+                    print("No low-stock products found.")
+                else:
+                    print("\nLow-stock products:")
+
+                    for product in results:
+                        print("\nProduct ID:", product.product_id)
+                        print("Name:", product.name)
+                        print("Category:", product.category)
+                        print("Unit price:", product.price)
+                        print("Stock quantity:", product.quantity)
+
+        except ValueError:
+            print("Please enter a valid whole number.")
+
+    elif choice == "8":
         print("Goodbye")
         break
 

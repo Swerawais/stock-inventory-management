@@ -102,3 +102,12 @@ class Inventory:
                     products[j], products[j + 1] = products[j + 1], products[j]
 
         return products
+
+    def low_stock_products(self, threshold):
+        results = []
+
+        for product_id, product in self.products.items():
+            if product.quantity <= threshold:
+                results.append(product)
+
+        return results

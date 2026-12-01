@@ -229,4 +229,55 @@ test_sort_empty_inventory()
 test_sort_single_product()
 test_sort_preserves_original_order()
 
-print("All 23 tests passed")
+def test_low_stock_products():
+    inventory = Inventory()
+    product1 = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    product2 = Product("P002", "Radiator", "Heating", 89.99, 10)
+    product3 = Product("P003", "Boiler", "Heating", 599.99, 0)
+
+    inventory.add_product(product1)
+    inventory.add_product(product2)
+    inventory.add_product(product3)
+
+    assert inventory.low_stock_products(10) == [product2, product3]
+
+
+def test_low_stock_boundary():
+    inventory = Inventory()
+    product = Product("P001", "Radiator", "Heating", 89.99, 10)
+    inventory.add_product(product)
+
+    assert inventory.low_stock_products(10) == [product]
+    assert inventory.low_stock_products(9) == []
+
+
+def test_out_of_stock():
+    inventory = Inventory()
+    product = Product("P001", "Boiler", "Heating", 599.99, 0)
+    inventory.add_product(product)
+
+    assert inventory.low_stock_products(0) == [product]
+
+
+def test_no_low_stock_products():
+    inventory = Inventory()
+    product = Product("P001", "Copper Pipe", "Pipes", 12.99, 50)
+    inventory.add_product(product)
+
+    assert inventory.low_stock_products(10) == []
+
+
+def test_low_stock_empty_inventory():
+    inventory = Inventory()
+
+    assert inventory.low_stock_products(10) == []
+
+
+test_low_stock_products()
+test_low_stock_boundary()
+test_out_of_stock()
+test_no_low_stock_products()
+test_low_stock_empty_inventory()
+
+print("All 28 tests passed")
+
