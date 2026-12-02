@@ -1,6 +1,9 @@
 
 # Stock and Inventory Management System
 
+## GenAI Acknowledgement
+
+I acknowledge the use of ChatGPT to assist with refining and polishing this README.
 ## About the Project
 
 This is a stock and inventory management system developed in Python. it was created to manage products, keep track of stock levels and calculate the total value of their inventory.
@@ -125,6 +128,4 @@ Future improvements could include:
 - A more efficient sorting algorithm
 
 
-## GenAI Acknowledgement
 
-I acknowledge the use of ChatGPT to assist with refining and polishing this README.

@@ -1,4 +1,6 @@
 """Automated tests for the inventory management system."""
+# I acknowledge the use of ChatGPT to review code comments,
+# layout and readability.
 
 from inventory import Product, Inventory
 

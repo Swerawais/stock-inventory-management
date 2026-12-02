@@ -1,4 +1,5 @@
-
+# I acknowledge the use of ChatGPT to review code comments,
+# layout and readability.
 """Text-based interface for the inventory management system."""
 
 from inventory import Product, Inventory

@@ -1,4 +1,5 @@
-
+# I acknowledge the use of ChatGPT to review code comments,
+# layout and readability.
 """Graphical interface for the inventory management system."""
 
 import tkinter as tk
