@@ -1,3 +1,6 @@
+# I acknowledge the use of ChatGPT  to assist with 
+# refining and polishing this .gitignore file.
+
 # Python cache files
 __pycache__/
 *.pyc
